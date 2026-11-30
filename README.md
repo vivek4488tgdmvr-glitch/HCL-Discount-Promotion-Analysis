@@ -3,8 +3,7 @@
 
 ## Student details
 - **Name:** Vivek Kumar
-- **Roll Number:** 2500320101332
-- **Project:** HCL Career Shaper – Project Topic 5
+- **Project:** HCL Career Shaper – Discount and Promotion Analysis
 - **Domain:** Retail and E-commerce Analytics
 
 ## Project objective
@@ -27,7 +26,7 @@ Analyze how retail discounts and promotional campaigns relate to units sold, gro
 
 ## Quick start (Python)
 1. Extract the ZIP file.
-2. Open the extracted `HCL_Project_5_Discount_Promotion_Impact` folder in VS Code or a terminal.
+2. Open the `HCL_Project_5_Discount_Promotion_Impact` folder in VS Code or a terminal.
 3. Install dependencies:
 
    ```bash
@@ -99,7 +98,7 @@ After running the analysis, review `outputs/data_quality_report.csv`, `outputs/p
 
 ## Author
 **Vivek Kumar**  
-Roll Number: **2500320101332**
+
 
 ## Advanced analytics (grade-enhancement module)
 Run the advanced analysis after installing requirements:
