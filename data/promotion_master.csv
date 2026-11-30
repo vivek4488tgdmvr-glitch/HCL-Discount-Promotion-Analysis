@@ -1,0 +1,6 @@
+Promotion_ID,Promotion_Name,Start_Date,End_Date,Advertised_Discount_Pct
+PR01,New Year Sale,2025-01-05,2025-01-20,15
+PR02,Republic Day Offer,2025-01-18,2025-02-02,20
+PR03,Valentine Special,2025-02-10,2025-02-16,10
+PR04,Spring Mega Sale,2025-03-10,2025-03-25,25
+PR05,Summer Kickoff,2025-05-01,2025-05-18,18

@@ -1,0 +1,10 @@
+# Online submission
+
+The HCL Career Shaper portal accepts a DOC and a ZIP for this project.
+
+- Upload `HCL_Project_5_Project_Documentation.docx` in the DOC/DOCX field.
+- Upload `HCL_Project_5_Discount_Promotion_Impact.zip` in the ZIP field.
+- The ZIP contains Python source, generated CSV data, Oracle SQL, Power BI DAX reference, analysis outputs and the documentation.
+- Keep your actual Power BI `.pbix` file in `powerbi/` before creating the final ZIP if the portal expects the working report inside the archive.
+- Add your actual dashboard screenshots and final numeric insights before submission.
+- Confirm the portal's file-size limit and accepted extensions before uploading.

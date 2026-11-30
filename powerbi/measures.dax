@@ -1,0 +1,103 @@
+-- HCL Project 5 - Power BI DAX
+-- Import the three CSVs and rename tables exactly:
+-- sales_data -> Sales; promotion_master -> Promotion;
+-- sales_promotion_bridge -> SalesPromotionBridge.
+
+Total Revenue =
+SUM(Sales[Net_Revenue])
+
+Gross Revenue =
+SUM(Sales[Gross_Revenue])
+
+Total Discount =
+SUM(Sales[Discount_Amount])
+
+Total Units =
+SUM(Sales[Units_Sold])
+
+Total Profit =
+SUM(Sales[Profit])
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Revenue], 0)
+
+Average Discount % =
+AVERAGE(Sales[Discount_Pct])
+
+Promotion Revenue =
+CALCULATE([Total Revenue], Sales[Promotion_Flag] = 1)
+
+Non-Promotion Revenue =
+CALCULATE([Total Revenue], Sales[Promotion_Flag] = 0)
+
+Promotion Profit =
+CALCULATE([Total Profit], Sales[Promotion_Flag] = 1)
+
+Promotion Units =
+CALCULATE([Total Units], Sales[Promotion_Flag] = 1)
+
+Non-Promotion Units =
+CALCULATE([Total Units], Sales[Promotion_Flag] = 0)
+
+Zero Sales Rows =
+CALCULATE(COUNTROWS(Sales), Sales[Units_Sold] = 0)
+
+Injected Outlier Rows =
+CALCULATE(COUNTROWS(Sales), Sales[Injected_Outlier] = 1)
+
+Revenue per Unit =
+DIVIDE([Total Revenue], [Total Units], 0)
+
+Attributed Campaign Revenue =
+CALCULATE(
+    [Total Revenue],
+    TREATAS(VALUES(SalesPromotionBridge[Sales_Key]), Sales[Sales_Key])
+)
+
+Attributed Campaign Profit =
+CALCULATE(
+    [Total Profit],
+    TREATAS(VALUES(SalesPromotionBridge[Sales_Key]), Sales[Sales_Key])
+)
+
+Attributed Campaign Discount =
+CALCULATE(
+    [Total Discount],
+    TREATAS(VALUES(SalesPromotionBridge[Sales_Key]), Sales[Sales_Key])
+)
+
+Attributed Campaign Units =
+CALCULATE(
+    [Total Units],
+    TREATAS(VALUES(SalesPromotionBridge[Sales_Key]), Sales[Sales_Key])
+)
+
+-- Create this as a calculated table (Modeling > New table).
+DateTable =
+ADDCOLUMNS(
+    CALENDAR(MIN(Sales[Date]), MAX(Sales[Date])),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Year-Month", FORMAT([Date], "YYYY-MM"),
+    "Weekday", FORMAT([Date], "DDD")
+)
+
+-- Sort DateTable[Month] by DateTable[Month Number].
+-- Mark DateTable as the model's Date table using DateTable[Date].
+
+-- Advanced measures (create as additional measures)
+Gross Profit Margin % = DIVIDE([Total Profit], [Total Revenue], 0)
+Discount Rate % = DIVIDE([Total Discount], [Gross Revenue], 0)
+Average Selling Price = DIVIDE([Total Revenue], [Total Units], 0)
+Revenue per Sales Record = DIVIDE([Total Revenue], COUNTROWS(Sales), 0)
+Promotion Sales Records = CALCULATE(COUNTROWS(Sales), Sales[Promotion_Flag] = 1)
+Non-Promotion Sales Records = CALCULATE(COUNTROWS(Sales), Sales[Promotion_Flag] = 0)
+Promotion Profit Margin % = DIVIDE([Promotion Profit], [Promotion Revenue], 0)
+Promotion Revenue Share % = DIVIDE([Promotion Revenue], [Total Revenue], 0)
+Zero Unit Records = CALCULATE(COUNTROWS(Sales), Sales[Units_Sold] = 0)
+Outlier Records = CALCULATE(COUNTROWS(Sales), Sales[Injected_Outlier] = 1)
+
+-- Campaign-attributed measures use the bridge relationship/filtering.
+-- Do not sum campaign-attributed totals as unique company totals because
+-- a sales record may be linked to more than one promotion.

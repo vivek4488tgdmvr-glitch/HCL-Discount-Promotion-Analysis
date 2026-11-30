@@ -1,0 +1,9 @@
+Section,Explanation
+Business question,"Do promotions improve profitable performance, or only increase discounted sales volume?"
+Method 1: matched baseline,"Promotion observations are compared with non-promotion averages for the same product, store and weekday."
+Method 2: Welch t-test,"Compares mean revenue, units and profit between promotion and non-promotion rows without assuming equal variances."
+Method 3: discount bands,"Groups records by discount depth and compares revenue, profit and margin."
+Method 4: segmentation,Compares store-category combinations to find stronger and weaker commercial segments.
+Method 5: correlation,Shows linear association between selected numeric variables; correlation does not establish causation.
+Important limitation,"Synthetic observational data; campaign exposure overlaps; no campaign media/operating cost is supplied, so true campaign ROI cannot be calculated."
+Decision rule,"Prefer campaigns that improve matched-baseline profit and maintain healthy margin, not merely those with the highest revenue."

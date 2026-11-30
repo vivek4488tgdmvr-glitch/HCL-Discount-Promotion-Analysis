@@ -1,0 +1,12 @@
+metric,value
+sales_rows,4344
+duplicate_sales_keys,0
+missing_cells,0
+negative_units,0
+negative_net_revenue,0
+zero_sales_rows,303
+injected_outlier_rows,8
+promotion_rows,1680
+non_promotion_rows,2664
+promotion_master_rows,5
+sales_promotion_bridge_rows,1752
